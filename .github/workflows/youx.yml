@@ -9,15 +9,12 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.9'
+      
 
       - name: Install dependencies
         run: pip install cloudscraper
@@ -26,7 +23,7 @@ jobs:
         run: |
           # 1. 定义订阅地址列表
           SUBSCRIPTIONS=(
-            "https://cmin2.cc.cd/custom_sub?regions=%E4%B8%8A%E6%B5%B7%2C%E5%8C%97%E4%BA%AC%2C%E6%B1%9F%E8%8B%8F_%E5%8D%97%E4%BA%AC%2C%E5%B9%BF%E4%B8%9C%2C%E8%B4%B5%E5%B7%9E%2C%E6%B5%B7%E5%8D%97%2C%E9%BB%91%E9%BE%99%E6%B1%9F%2C%E6%B9%96%E5%8C%97%2C%E8%BE%BD%E5%AE%81%2C%E5%A4%A9%E6%B4%A5%2C%E7%94%98%E8%82%83%2C%E6%96%B0%E7%96%86%2C%E6%B5%99%E6%B1%9F%2C%E4%BA%91%E5%8D%97_%E6%B8%AC%E8%A9%A6%2C%E5%86%85%E8%92%99_%E6%B5%8B%E8%AF%95&count=5&tpl=trojan://42c8ddbc-7619-48d4-8b57-6f2374ae0701@172.64.229.147:2087?path=%2F%3Fed%3D2560&security=tls&alpn=h3&insecure=0&host=xht.ghjj.ddns-ip.net&fp=random&type=ws&allowInsecure=0&sni=xht.ghjj.ddns-ip.net#test1z"
+            "https://cmin2.cc.cd/custom_sub?regions=%E4%B8%8A%E6%B5%B7%2C%E5%8C%97%E4%BA%AC%2C%E6%B1%9F%E8%8B%8F_%E5%8D%97%E4%BA%AC%2C%E5%B9%BF%E4%B8%9C%2C%E8%B4%B5%E5%B7%9E%2C%E6%B5%B7%E5%8D%97%2C%E9%BB%91%E9%BE%99%E6%B1%9F%2C%E6%B9%96%E5%8C%97%2C%E8%BE%BD%E5%AE%81%2C%E5%A4%A9%E6%B4%A5%2C%E7%94%98%E8%82%83%2C%E6%96%B0%E7%96%86%2C%E6%B5%99%E6%B1%9F%2C%E4%BA%91%E5%8D%97_%E6%B8%AC%E8%A9%A6%2C%E5%86%85%E8%92%99_%E6%B5%8B%E8%AF%95&count=5&tpl=vless://42c8ddbc-7619-48d4-8b57-6f2374ae0701@172.64.229.147:2087?path=%2F%3Fed%3D2560&security=tls&alpn=h3&insecure=0&host=xht.ghjj.ddns-ip.net&fp=random&type=ws&allowInsecure=0&sni=xht.ghjj.ddns-ip.net#test1z"
             
           )
 
@@ -178,19 +175,15 @@ jobs:
                   remark=""
               fi
               
-              # 过滤掉不需要的
-              if echo "$remark" | grep -q -E "官方优选|security|path"; then 
-                  echo "⏭️ 剔除: $remark"
-                  continue
-              fi        
-              
-              # 判断是否为 JP 区域（日本）
-              if [[ -n "$remark" && ("$remark" =~ "日本" || "$remark" =~ "JP" || "$remark" =~ "🇯🇵") ]]; then 
-                  if [[ -n "$ip_port" ]]; then
-                    counter=$((counter + 1))
-                    echo "${ip_port}#西恩${counter}" >> valid_ipsyd.tmp
-                    echo "✅ 添加 JP: ${ip_port}#西恩${counter}"
-                  fi
+              # 添加节点，保留原标签
+              if [[ -n "$ip_port" ]]; then
+                if [ -n "$remark" ]; then
+                  echo "${ip_port}#${remark}" >> valid_ipsyd.tmp
+                  echo "✅ 添加: ${ip_port}#${remark}"
+                else
+                  echo "${ip_port}" >> valid_ipsyd.tmp
+                  echo "✅ 添加: ${ip_port}"
+                fi
               fi
             done
             
@@ -213,20 +206,6 @@ jobs:
           # 7. 去重处理
           echo "🔄 去重处理..."
           sort -u valid_ipsyd.tmp -o valid_ipsyd.tmp
-          
-          # 重新编号
-          echo "🔄 重新编号..."
-          awk -F'#' '{print $1}' valid_ipsyd.tmp > ips_only.tmp
-          rm -f valid_ipsyd_final.tmp
-          counter=0
-          while IFS= read -r ip_port; do
-            if [ -n "$ip_port" ]; then
-              counter=$((counter + 1))
-              echo "${ip_port}#西恩${counter}" >> valid_ipsyd_final.tmp
-            fi
-          done < ips_only.tmp
-          mv valid_ipsyd_final.tmp valid_ipsyd.tmp
-          rm -f ips_only.tmp
 
           echo "✅ 共找到 $(wc -l < valid_ipsyd.tmp) 个唯一"
 
