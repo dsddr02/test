@@ -2,8 +2,8 @@ name: youx
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 06,18 * * *'
+  #schedule:
+    #- cron: '0 06,18 * * *'
 permissions:
   contents: write
 
