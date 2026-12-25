@@ -26,8 +26,8 @@ jobs:
         run: |
           # 1. 定义订阅地址列表
           SUBSCRIPTIONS=(
-            "https://vl.cm.soso.edu.kg/sub?uuid=00000000-0000-4000-8000-000000000000&host=example.com"
-            "https://honghong.yyylll.kdns.fr/sub/user/eyJ1IjoiZnVodSIsImUiOjE3OTA1NzQ2Mzc3MjUsInMiOiJkNWU2ZjA1YmNlZDliMzgwIn0?protocol=default"
+            "https://cmin2.cc.cd/custom_sub?regions=%E4%B8%8A%E6%B5%B7%2C%E5%8C%97%E4%BA%AC%2C%E6%B1%9F%E8%8B%8F_%E5%8D%97%E4%BA%AC%2C%E5%B9%BF%E4%B8%9C%2C%E8%B4%B5%E5%B7%9E%2C%E6%B5%B7%E5%8D%97%2C%E9%BB%91%E9%BE%99%E6%B1%9F%2C%E6%B9%96%E5%8C%97%2C%E8%BE%BD%E5%AE%81%2C%E5%A4%A9%E6%B4%A5%2C%E7%94%98%E8%82%83%2C%E6%96%B0%E7%96%86%2C%E6%B5%99%E6%B1%9F%2C%E4%BA%91%E5%8D%97_%E6%B8%AC%E8%A9%A6%2C%E5%86%85%E8%92%99_%E6%B5%8B%E8%AF%95&count=5&tpl=trojan://42c8ddbc-7619-48d4-8b57-6f2374ae0701@172.64.229.147:2087?path=%2F%3Fed%3D2560&security=tls&alpn=h3&insecure=0&host=xht.ghjj.ddns-ip.net&fp=random&type=ws&allowInsecure=0&sni=xht.ghjj.ddns-ip.net#test1z"
+            
           )
 
           # 2. 创建 Python 抓取脚本
