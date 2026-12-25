@@ -23,10 +23,13 @@ jobs:
         env:
           CMIN2_URL: ${{ secrets.cmin2url }}
         run: |
-          # 1. 定义订阅地址列表（从 Secret 变量读取）
-          SUBSCRIPTIONS=(
-            "$CMIN2_URL"
-          )
+          # 1. 定义订阅地址列表（从 Secret 变量读取，支持多行/多地址）
+          mapfile -t _raw_subs <<< "$CMIN2_URL"
+          SUBSCRIPTIONS=()
+          for _s in "${_raw_subs[@]}"; do
+            _s=$(echo "$_s" | xargs)
+            [ -n "$_s" ] && SUBSCRIPTIONS+=("$_s")
+          done
 
           # 2. 创建 Python 抓取脚本
           cat << 'EOF' > scraper.py
