@@ -161,7 +161,7 @@ jobs:
               if [ -z "$ip_port" ]; then
                   ip_port=$(echo "$line" | sed -n 's/.*@\([^?]*\).*/\1/p')
               fi
-              
+              ip_port=$(echo "$ip_port" | sed 's#/$##')
               # 提取标签
               raw_tag=""
               if [[ "$line" =~ "#" ]]; then
