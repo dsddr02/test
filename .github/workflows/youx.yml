@@ -174,6 +174,7 @@ jobs:
               # URL 解码标签
               if [ -n "$raw_tag" ]; then
                   tag=$(python3 -c "import urllib.parse, sys; print(urllib.parse.unquote(sys.argv[1]))" "$raw_tag" 2>/dev/null || echo "$raw_tag")
+                  tag=$(echo "$tag" | sed 's#^/##')
                   remark="$tag"
               else
                   remark=""
