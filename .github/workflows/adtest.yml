@@ -21,8 +21,8 @@ jobs:
     - name: Download content
       run: |
         mkdir -p rule
-        curl -sSL -o ./rule/anti-ad.txt https://anti-ad.net/easylist.txt
-
+        #curl -sSL -o ./rule/anti-ad.txt https://anti-ad.net/easylist.txt
+        curl -sSL -o ./rule/anti-ad.txt https://raw.githubusercontent.com/qq5460168/AD886/refs/heads/main/AD.txt
     - name: Remove specified domains (改进版)
       run: |
         # 定义要删除的域名列表
